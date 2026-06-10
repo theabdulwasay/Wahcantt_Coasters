@@ -1,0 +1,155 @@
+.whoSection {
+  background: var(--white);
+}
+
+.whoGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.sectionHeading {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.sectionHeading span {
+  color: var(--gold);
+}
+
+.whoContent p {
+  color: var(--text-gray);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.missionBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--light-gray);
+  border-left: 4px solid var(--gold);
+  padding: 20px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin-top: 24px;
+}
+
+.missionIcon {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.missionBox h4 {
+  font-size: 1rem;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.missionBox p {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.whyChoose {
+  background: var(--light-gray);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.whyChoose h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.whyList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.whyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.whyItemIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.whyItem h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.whyItem p {
+  font-size: 0.83rem;
+  color: var(--text-gray);
+}
+
+/* Stats */
+.statsSection {
+  background: var(--navy);
+  padding: 50px 0;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.statItem {
+  text-align: center;
+  padding: 20px;
+}
+
+.statIcon {
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.statItem h3 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.statItem p {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.7);
+}
+
+@media (max-width: 768px) {
+  .whoGrid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

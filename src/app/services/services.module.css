@@ -1,0 +1,142 @@
+.servicesSection {
+  background: var(--off-white);
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.serviceCard {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  border: 1px solid var(--medium-gray);
+  transition: all var(--transition-normal);
+}
+
+.serviceIconWrap {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.serviceIcon {
+  color: var(--navy);
+}
+
+.serviceCard h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.serviceCard p {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  line-height: 1.7;
+}
+
+/* CTA Bar */
+.ctaBar {
+  background: var(--navy);
+  padding: 30px 0;
+}
+
+.ctaBarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.ctaBarText {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--white);
+}
+
+.ctaBarText h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ctaBarText p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.ctaBarBtns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ctaCallBtn,
+.ctaWaBtn,
+.ctaBookBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+  color: var(--white);
+}
+
+.ctaCallBtn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.ctaCallBtn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.ctaWaBtn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.ctaWaBtn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.ctaBookBtn {
+  background: var(--gold);
+  border: none;
+}
+
+.ctaBookBtn:hover {
+  background: var(--gold-hover);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .servicesGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ctaBarInner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ctaBarBtns {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .servicesGrid {
+    grid-template-columns: 1fr;
+  }
+}

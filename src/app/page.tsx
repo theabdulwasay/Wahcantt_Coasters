@@ -1,66 +1,203 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { motion } from 'framer-motion';
+import { Phone, MessageCircle, Shield, Users, Clock, Bus, Heart, Briefcase, GraduationCap, Plane, MapPin, Star, CheckCircle } from 'lucide-react';
+import AnimatedSection from '@/components/AnimatedSection';
+import styles from './page.module.css';
+
+const services = [
+  { icon: <Users size={28} />, title: 'FAMILY TOURS', desc: 'Enjoy quality time with your family in comfort.' },
+  { icon: <Heart size={28} />, title: 'WEDDING TRANSPORT', desc: 'Elegant & reliable transport for your special events.' },
+  { icon: <Briefcase size={28} />, title: 'CORPORATE TRIPS', desc: 'Professional transportation for business travels.' },
+  { icon: <GraduationCap size={28} />, title: 'SCHOOL / COLLEGE TOURS', desc: 'Safe and comfortable travel for educational trips.' },
+  { icon: <Plane size={28} />, title: 'AIRPORT PICK & DROP', desc: 'Timely airport transfers with comfort.' },
+  { icon: <MapPin size={28} />, title: 'OUTSTATION TRAVEL', desc: 'Long distance travel with safety and ease.' },
+];
+
+const stats = [
+  { number: '1000+', label: 'Happy Customers' },
+  { number: '15+', label: 'Coasters' },
+  { number: '50+', label: 'Popular Destinations' },
+  { number: '100%', label: 'Customer Satisfaction' },
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+    <>
+      <main>
+        {/* Hero Section */}
+        <section className={styles.hero}>
+          <div className={styles.heroOverlay}></div>
+          <div className={`container ${styles.heroContent}`}>
+            <motion.h1
+              className={styles.heroTitle}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+              WAHCANTT<br />
+              <span className={styles.heroTitleGold}>COASTERS FOR TOUR</span>
+            </motion.h1>
+            <motion.p
+              className={styles.heroTagline}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+              Safe • Comfortable • On Time
+            </motion.p>
+            <motion.p
+              className={styles.heroDesc}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              We provide reliable and comfortable coaster service for all kinds of tours and travel needs.<br />
+              Your journey, our responsibility.
+            </motion.p>
+            <motion.div
+              className={styles.heroBtns}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <a href="tel:03341944963" className="btn-primary">
+                <Phone size={18} /> CALL NOW
+              </a>
+              <a
+                href="https://wa.me/923341944963?text=Hi%2C%20I%20want%20to%20book%20a%20coaster"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.whatsappBtn}
+              >
+                <MessageCircle size={18} /> WHATSAPP
+              </a>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Features Bar */}
+        <AnimatedSection>
+          <section className={styles.featuresBar}>
+            <div className={`container ${styles.featuresGrid}`}>
+              <div className={styles.featureItem}>
+                <Bus size={28} className={styles.featureIcon} />
+                <div>
+                  <h3>AVAILABLE SEATS</h3>
+                  <p>22 Seater • 29 Seater • 33 Seater</p>
+                </div>
+              </div>
+              <div className={styles.featureDivider}></div>
+              <div className={styles.featureItem}>
+                <Shield size={28} className={styles.featureIcon} />
+                <div>
+                  <h3>DRIVER INCLUDED</h3>
+                  <p>Professional & Experienced Drivers</p>
+                </div>
+              </div>
+              <div className={styles.featureDivider}></div>
+              <div className={styles.featureItem}>
+                <CheckCircle size={28} className={styles.featureIcon} />
+                <div>
+                  <h3>COMFORT & SAFETY</h3>
+                  <p>Your Safety is Our Priority</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
+
+        {/* Services Section */}
+        <section className={`section ${styles.servicesSection}`}>
+          <div className="container">
+            <AnimatedSection>
+              <h2 className="section-title">OUR <span>SERVICES</span></h2>
+              <p className="section-subtitle">We offer a wide range of transport services to make your travel safe, smooth and enjoyable.</p>
+            </AnimatedSection>
+            <div className={styles.servicesGrid}>
+              {services.map((service, i) => (
+                <AnimatedSection key={i} delay={i * 0.1}>
+                  <motion.div
+                    className={styles.serviceCard}
+                    whileHover={{ y: -8, boxShadow: '0 12px 40px rgba(0,0,0,0.12)' }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className={styles.serviceIcon}>{service.icon}</div>
+                    <h3>{service.title}</h3>
+                    <p>{service.desc}</p>
+                  </motion.div>
+                </AnimatedSection>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Choose Us */}
+        <section className={`section ${styles.whySection}`}>
+          <div className={`container ${styles.whyGrid}`}>
+            <AnimatedSection>
+              <div className={styles.whyContent}>
+                <h2 className={styles.whyTitle}>WHY CHOOSE <span>US?</span></h2>
+                <div className="gold-line"></div>
+                <p className={styles.whyDesc}>WAHCANTT Coasters For Tour is a trusted name in the transport industry, providing safe, comfortable and reliable coaster services.</p>
+                <div className={styles.whyList}>
+                  {[
+                    { icon: <Shield size={20} />, title: 'Safe & Reliable', desc: 'Your safety is our top priority.' },
+                    { icon: <Users size={20} />, title: 'Professional Drivers', desc: 'Experienced & courteous drivers.' },
+                    { icon: <Bus size={20} />, title: 'Well Maintained Coasters', desc: 'Clean, comfortable & on-time.' },
+                    { icon: <Clock size={20} />, title: 'On Time Service', desc: 'We value your time.' },
+                    { icon: <Star size={20} />, title: '24/7 Support', desc: 'We are always here to help you.' },
+                  ].map((item, i) => (
+                    <div key={i} className={styles.whyItem}>
+                      <div className={styles.whyItemIcon}>{item.icon}</div>
+                      <div>
+                        <h4>{item.title}</h4>
+                        <p>{item.desc}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </AnimatedSection>
+          </div>
+        </section>
+
+        {/* Stats Section */}
+        <section className={styles.statsSection}>
+          <div className={`container ${styles.statsGrid}`}>
+            {stats.map((stat, i) => (
+              <AnimatedSection key={i} delay={i * 0.1}>
+                <div className={styles.statItem}>
+                  <h3 className={styles.statNumber}>{stat.number}</h3>
+                  <p className={styles.statLabel}>{stat.label}</p>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <AnimatedSection>
+          <section className={styles.ctaSection}>
+            <div className={`container ${styles.ctaContent}`}>
+              <h2>Need a Coaster For Your Next Trip?</h2>
+              <p>We are just a call or message away!</p>
+              <div className={styles.ctaBtns}>
+                <a href="tel:03341944963" className="btn-primary">
+                  <Phone size={18} /> Call Now: 0334-1944963
+                </a>
+                <a
+                  href="https://wa.me/923341944963"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary"
+                >
+                  <MessageCircle size={18} /> WhatsApp Us
+                </a>
+              </div>
+            </div>
+          </section>
+        </AnimatedSection>
       </main>
-    </div>
+    </>
   );
 }

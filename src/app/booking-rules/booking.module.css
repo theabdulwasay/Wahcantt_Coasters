@@ -1,0 +1,112 @@
+.rulesSection {
+  background: var(--off-white);
+}
+
+.rulesContainer {
+  max-width: 900px;
+}
+
+.rulesIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 24px;
+  background: #EBF5FF;
+  border-radius: var(--radius-md);
+  border-left: 4px solid #3B82F6;
+  margin-bottom: 32px;
+  color: #1E40AF;
+}
+
+.rulesIntro svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.rulesIntro p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.rulesGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.ruleCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--medium-gray);
+  transition: all var(--transition-fast);
+}
+
+.ruleCard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateX(4px);
+}
+
+.ruleIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.info .ruleIcon {
+  color: var(--gold);
+}
+
+.warning .ruleIcon {
+  color: #F59E0B;
+}
+
+.warning {
+  border-left: 3px solid #F59E0B;
+}
+
+.info {
+  border-left: 3px solid var(--gold);
+}
+
+.ruleCard h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.ruleCard p {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+  line-height: 1.6;
+}
+
+.bookingCta {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  border-radius: var(--radius-lg);
+  color: var(--white);
+}
+
+.bookingCta h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.bookingCta p {
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 20px;
+}
+
+.bookingCtaBtns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
