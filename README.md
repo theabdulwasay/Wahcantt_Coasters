@@ -42,6 +42,3 @@ If you have any questions or require assistance, please feel free to reach out v
 
 *© 2026 WAHCANTT Coasters For Tour. All Rights Reserved.*
 
----
-
-Would you like me to customize this README further, perhaps by adding instructions for cloning and running the repository locally?
