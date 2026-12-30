@@ -70,8 +70,8 @@ body {
 }
 
 /* Accessible focus rings */
-a:focus, button:focus, input:focus, textarea:focus, select:focus {
-  outline: 3px solid rgba(201,149,26,0.16);
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--accent-2);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -244,5 +244,20 @@ input, textarea, select {
   }
   .section-title {
     font-size: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

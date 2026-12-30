@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/services', label: 'SERVICES' },
   { href: '/booking-rules', label: 'BOOKING RULES' },
   { href: '/gallery', label: 'GALLERY' },
+  { href: '/business-owner', label: 'BUSINESS OWNER' },
   { href: '/contact', label: 'CONTACT US' },
 ];
 
@@ -28,8 +29,10 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+    const closeMenu = () => setMobileOpen(false);
+    window.addEventListener('popstate', closeMenu);
+    return () => window.removeEventListener('popstate', closeMenu);
+  }, []);
 
   return (
     <>
@@ -72,12 +75,13 @@ export default function Header() {
             </div>
           </Link>
 
-          <nav className={styles.desktopNav}>
+          <nav className={styles.desktopNav} aria-label="Primary navigation">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={`${styles.navLink} ${pathname === link.href ? styles.active : ''}`}
+                aria-current={pathname === link.href ? 'page' : undefined}
               >
                 {link.label}
                 {pathname === link.href && (
@@ -91,6 +95,8 @@ export default function Header() {
             className={styles.menuBtn}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -99,8 +105,10 @@ export default function Header() {
         {/* Mobile Menu */}
         <AnimatePresence>
           {mobileOpen && (
-            <motion.div
+            <motion.nav
+              id="mobile-navigation"
               className={styles.mobileMenu}
+              aria-label="Mobile navigation"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
@@ -116,12 +124,14 @@ export default function Header() {
                   <Link
                     href={link.href}
                     className={`${styles.mobileLink} ${pathname === link.href ? styles.mobileActive : ''}`}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={pathname === link.href ? 'page' : undefined}
                   >
                     <ChevronRight size={16} /> {link.label}
                   </Link>
                 </motion.div>
               ))}
-            </motion.div>
+            </motion.nav>
           )}
         </AnimatePresence>
       </motion.header>

@@ -1,14 +1,12 @@
-import type { Metadata } from 'next';
 import AboutContent from './AboutContent';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'About Us',
-  description: 'Learn about WAHCANTT Coasters For Tour — a trusted transport service provider in Wah Cantt, Pakistan. Safe, comfortable & reliable coaster rental services.',
-  openGraph: {
-    title: 'About Us | WAHCANTT Coasters For Tour',
-    description: 'A trusted name in the transport industry, providing safe, comfortable and reliable coaster services.',
-  },
-};
+  description: 'Learn about WAHCANTT Coasters For Tour, a trusted provider of safe coaster rental and group transport in Wah Cantt, Pakistan.',
+  path: '/about',
+  keywords: ['about WAHCANTT Coasters', 'Wah Cantt transport company', 'coaster rental Pakistan'],
+});
 
 export default function AboutPage() {
   return <AboutContent />;

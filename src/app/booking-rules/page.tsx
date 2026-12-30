@@ -1,14 +1,12 @@
-import type { Metadata } from 'next';
 import BookingRulesContent from './BookingRulesContent';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Booking Rules',
-  description: 'Read our booking rules, cancellation policy, and terms & conditions for coaster rental at WAHCANTT Coasters For Tour.',
-  openGraph: {
-    title: 'Booking Rules | WAHCANTT Coasters For Tour',
-    description: 'Important booking rules and policies for coaster rental services.',
-  },
-};
+  description: 'Review booking, payment, cancellation and travel policies before hiring a WAHCANTT coaster in Wah Cantt, Pakistan.',
+  path: '/booking-rules',
+  keywords: ['coaster booking rules', 'coaster rental terms Pakistan', 'coaster cancellation policy'],
+});
 
 export default function BookingRulesPage() {
   return <BookingRulesContent />;

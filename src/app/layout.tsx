@@ -6,12 +6,27 @@ import FloatingCTA from '@/components/FloatingCTA';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wahcanttcoasters.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: {
     default: 'WAHCANTT Coasters For Tour | Safe & Comfortable Transport Service',
     template: '%s | WAHCANTT Coasters For Tour',
   },
-  description: 'WAHCANTT Coasters For Tour provides safe, comfortable and reliable coaster rental services for family tours, weddings, corporate trips, school tours, airport transfers and outstation travel in Wah Cantt, Pakistan.',
-  keywords: ['coaster for rent', 'wahcantt coasters', 'coaster rental pakistan', 'tour bus rental', 'wedding transport', 'corporate travel pakistan', 'family tour coaster', 'wah cantt transport'],
+  description: 'Book a coaster for rent in Wah Cantt, Pakistan. WAHCANTT Coasters For Tour offers comfortable 22, 29 and 33-seater transport for family tours, weddings, school trips, airport transfers and travel across Pakistan.',
+  keywords: [
+    'coaster for rent in Wah Cantt',
+    'Wah Cantt coaster rental',
+    'coaster booking Pakistan',
+    'coaster hire near me',
+    'tour transport Wah Cantt',
+    'wedding coaster rental',
+    'school tour coaster',
+    'airport transfer Wah Cantt',
+    '22 seater coaster',
+    '29 seater coaster',
+    '33 seater coaster',
+  ],
   authors: [{ name: 'WAHCANTT Coasters For Tour' }],
   creator: 'WAHCANTT Coasters For Tour',
   openGraph: {
@@ -20,12 +35,21 @@ export const metadata: Metadata = {
     url: 'https://wahcanttcoasters.com',
     siteName: 'WAHCANTT Coasters For Tour',
     title: 'WAHCANTT Coasters For Tour | Safe & Comfortable Transport Service',
-    description: 'Professional coaster rental services for all kinds of tours and travel needs in Wah Cantt, Pakistan.',
+    description: 'Comfortable coaster rental in Wah Cantt for family tours, weddings, school trips, airport transfers and travel across Pakistan.',
+    images: [
+      {
+        url: '/coaster-mountain-journey.png',
+        width: 1672,
+        height: 1000,
+        alt: 'WAHCANTT coaster travelling through the mountains of Pakistan',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'WAHCANTT Coasters For Tour | Safe & Comfortable Transport',
-    description: 'Professional coaster rental services for all kinds of tours and travel needs.',
+    description: 'Book comfortable coaster rental in Wah Cantt for tours, events, airport transfers and travel across Pakistan.',
+    images: ['/coaster-mountain-journey.png'],
   },
   robots: {
     index: true,
@@ -46,6 +70,11 @@ const jsonLd = {
   name: 'WAHCANTT Coasters For Tour',
   description: 'Professional coaster rental and transport services for tours, weddings, corporate events, and more.',
   url: 'https://wahcanttcoasters.com',
+  image: 'https://wahcanttcoasters.com/coaster-mountain-journey.png',
+  areaServed: [
+    { '@type': 'City', name: 'Wah Cantt' },
+    { '@type': 'Country', name: 'Pakistan' },
+  ],
   telephone: ['+923341944963', '+923139071373'],
   email: 'abdulwasaymalik757@gmail.com',
   address: {
@@ -78,17 +107,6 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0D1B2A" />
         <link rel="icon" href="/file.svg" />
-        <link rel="canonical" href="https://wahcanttcoasters.com" />
-        {/* Open Graph defaults */}
-        <meta property="og:title" content="WAHCANTT Coasters For Tour | Safe & Comfortable Transport Service" />
-        <meta property="og:description" content="Professional coaster rental services for all kinds of tours and travel needs in Wah Cantt, Pakistan." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://wahcanttcoasters.com" />
-        <meta property="og:image" content="/file.svg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="WAHCANTT Coasters For Tour | Safe & Comfortable Transport" />
-        <meta name="twitter:description" content="Professional coaster rental services for all kinds of tours and travel needs." />
-        <meta name="twitter:image" content="/file.svg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

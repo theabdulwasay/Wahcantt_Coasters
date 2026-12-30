@@ -1,14 +1,12 @@
-import type { Metadata } from 'next';
 import CoastersContent from './CoastersContent';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Our Coasters',
-  description: 'Explore our fleet of well-maintained 22, 29 and 33 seater coasters. All coasters come with AC, comfortable seating and professional drivers.',
-  openGraph: {
-    title: 'Our Coasters | WAHCANTT Coasters For Tour',
-    description: 'Well-maintained fleet of 22, 29 and 33 seater coasters with professional drivers.',
-  },
-};
+  description: 'Compare 22, 29 and 33-seater coaster rental options from WAHCANTT Coasters For Tour, with comfortable seating and professional drivers.',
+  path: '/coasters',
+  keywords: ['22 seater coaster for rent', '29 seater coaster for rent', '33 seater coaster Pakistan', 'coaster hire Wah Cantt'],
+});
 
 export default function CoastersPage() {
   return <CoastersContent />;

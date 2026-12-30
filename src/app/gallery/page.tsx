@@ -1,14 +1,12 @@
-import type { Metadata } from 'next';
 import GalleryContent from './GalleryContent';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Gallery',
-  description: 'View our gallery of coasters, happy customers, and memorable trips. See the quality and comfort of WAHCANTT Coasters For Tour.',
-  openGraph: {
-    title: 'Gallery | WAHCANTT Coasters For Tour',
-    description: 'See our fleet of coasters and happy customer moments.',
-  },
-};
+  description: 'Explore WAHCANTT Coasters For Tour photos, coaster travel scenes and customer journeys from Wah Cantt and destinations across Pakistan.',
+  path: '/gallery',
+  keywords: ['Wah Cantt coaster photos', 'coaster tour gallery Pakistan', 'WAHCANTT Coasters fleet'],
+});
 
 export default function GalleryPage() {
   return <GalleryContent />;

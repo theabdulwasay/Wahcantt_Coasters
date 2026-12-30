@@ -1,14 +1,12 @@
-import type { Metadata } from 'next';
 import ContactContent from './ContactContent';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: 'Contact Us',
-  description: 'Get in touch with WAHCANTT Coasters For Tour. Call us at 0334-1944963, email abdulwasaymalik757@gmail.com, or visit us at New Gudwal, Wah Cantt.',
-  openGraph: {
-    title: 'Contact Us | WAHCANTT Coasters For Tour',
-    description: 'Contact us for coaster bookings and inquiries. Available 24/7.',
-  },
-};
+  description: 'Contact WAHCANTT Coasters For Tour to book a coaster in Wah Cantt. Call 0334-1944963 or 0313-9071373, or email us for a travel quote.',
+  path: '/contact',
+  keywords: ['contact coaster rental Wah Cantt', 'book a coaster Wah Cantt', 'WAHCANTT Coasters phone number'],
+});
 
 export default function ContactPage() {
   return <ContactContent />;
